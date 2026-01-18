@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">  <meta charset="UTF-8">
+  <title>Welfare Scheme Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Welfare Scheme Assistant</h1>
+    <p>A simple platform to help poor and needy people find government schemes</p>
+    <div style="margin-top:10px;">
+  <label style="font-weight:bold;">Language:</label>
+  <select id="language" onchange="changeLanguage()">
+    <option value="en">English</option>
+    <option value="te">తెలుగు</option>
+    <option value="hi">हिन्दी</option>
+  </select>
+</div>
+
+  </header>
+
+  <main class="dashboard">
+
+  <!-- INTRO SECTION -->
+   <div class="schemes-bg">
+  <section class="card" id="introCard">
+  <h2 id="introTitle" style="font-size: 35px; ">▶️ Start Checking Schemes</h2><br>
+  <p id="introDesc">
+    Answer a few simple questions to find welfare schemes
+    that may be helpful for you.
+  </p>
+<br>
+  <button id="startBtn"  onclick="showForm()" style="font-size: 30px; font-family: 'Times New Roman', Times, serif; font-weight: bold; background: rgb(78, 58, 173); border-radius: 15px; width: 300px; box-shadow: 0 0 10px black; display: block; margin: 0 auto;">Start</button>
+  <br><br>
+
+  <button id="voiceGuideBtn"  onclick="startGuideVoice()">
+    🔊 Start Voice Guide
+  </button>
+</section>
+
+
+  <!-- QUESTION FORM -->
+ 
+  <div class="form-grid">
+  <section class="card" id="formCard" style="display:none; width: 600px; margin-left: 180px;">
+    <h2>📋 Your Details</h2><br>
+<div class="form-group">
+<label id="genderLabel">Gender</label>
+<select id="gender">
+  <option value="">Select</option>
+  <option>Female</option>
+  <option>Male</option>
+</select>
+<button class="mic-btn" onclick="startVoice('gender')">🎤</button><br><br>
+</div>
+<div class="form-group">
+<label id="categoryLabel">Category</label>
+<select id="category">
+  <option value="">Select</option>
+  <option>Poor / Low Income</option>
+  <option>Student</option>
+  <option>Farmer</option>
+  <option>Labourer</option>
+  <option>Elderly</option>
+</select>
+<button class="mic-btn" onclick="startVoice('category')">🎤</button><br><br>
+</div>
+<div class="form-group">
+<label id="areaLabel">Area</label>
+<select id="area">
+  <option value="">Select</option>
+  <option>Rural</option>
+  <option>Urban</option>
+</select>
+
+<button class="mic-btn" onclick="startVoice('area')">🎤</button><br><br>
+</div>
+<div class="form-group">
+<label id="ageLabel">Age Group</label>
+<select id="age">
+  <option value="">Select</option>
+  <option value="Youth">Youth (18–35)</option>
+  <option value="Adult">Adult (36–59)</option>
+  <option value="Senior">Senior (60+)</option>
+</select>
+<button class="mic-btn" onclick="startVoice('age')">🎤</button>
+</div>
+<br><br>
+<div class="form-group">
+  <label id="disabilityLabel">Disability</label>
+  <select id="disability">
+    <option value="">Select</option>
+    <option value="Yes">Yes</option>
+    <option value="No">No</option>
+  </select>
+  <button class="mic-btn" onclick="startVoice('disability')">🎤</button>
+</div>
+<br><br>
+
+    <button onclick="submitDetails()">Check Schemes</button>
+  </section>
+  </div>
+  
+  
+<!-- RESULTS SECTION -->
+
+
+  <section class="card schemes-header-card" id="resultCard" style="display:none; font-size: larger;">
+    <h2>✅ Eligible Welfare Schemes</h2>
+   
+  </section>
+
+  <div id="results" class="schemes-grid"></div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <button id="startAgainBtn" onclick="location.reload()">Start Again</button>
+
+  </div>
+
+
+</div>
+
+</main>
+
+  <footer>
+    <p>Social Welfare & Digital Inclusion</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <button class="fab-all-schemes" onclick="showAllSchemes()">
+  📋 All Schemes
+</button>
+
+</body>
+</html>
